@@ -105,7 +105,7 @@ return {
         local status = Command("mv"):arg({ "-n", "--", tostring(src), tostring(target) }):status()
         if not status or not status.success or not fs.cha(target) then
             return ya.notify {
-                title = "save-paste",
+                title = "portal-save-here",
                 content = "Could not move placeholder to " .. tostring(target),
                 timeout = 5,
                 level = "error",

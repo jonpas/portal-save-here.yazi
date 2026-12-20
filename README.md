@@ -1,4 +1,4 @@
-# save-paste.yazi
+# portal-save-here.yazi
 
 [Yazi](https://github.com/sxyazi/yazi) plugin for saving files with [xdg-desktop-portal-termfilechooser](https://github.com/hunkyburrito/xdg-desktop-portal-termfilechooser): paste the save placeholder into any directory with `p`, without cutting or copying it first.
 
@@ -19,7 +19,7 @@ When an application saves a file, the portal opens yazi on a placeholder file wi
 ## Installation
 
 ```sh
-ya pkg add jonpas/save-paste
+ya pkg add jonpas/portal-save-here
 ```
 
 ## Setup
@@ -53,12 +53,12 @@ Replace the default paste bindings in `~/.config/yazi/keymap.toml`:
 ```toml
 [[mgr.prepend_keymap]]
 on = "p"
-run = "plugin save-paste"
+run = "plugin portal-save-here"
 desc = "Paste, or move save placeholder here"
 
 [[mgr.prepend_keymap]]
 on = "P"
-run = "plugin save-paste -- --force"
+run = "plugin portal-save-here -- --force"
 desc = "Paste (overwrite), or move save placeholder here"
 ```
 
