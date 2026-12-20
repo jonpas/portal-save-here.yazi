@@ -13,14 +13,38 @@ When an application saves a file, the portal opens yazi on a placeholder file wi
 ## Requirements
 
 - Yazi 26.9.1 or newer
-- Linux with `setsid` (util-linux)
-- xdg-desktop-portal-termfilechooser with the save placeholder enabled (`create_help_file`, the default)
+- Linux with `setsid` (util-linux), X11 or Wayland
+- [xdg-desktop-portal-termfilechooser](https://github.com/hunkyburrito/xdg-desktop-portal-termfilechooser) set up to use yazi, with the save placeholder enabled (`create_help_file`, the default)
 
 ## Installation
 
 ```sh
 ya pkg add jonpas/save-paste
 ```
+
+## Setup
+
+Set up xdg-desktop-portal-termfilechooser to open yazi, using the wrapper script it ships with, in `~/.config/xdg-desktop-portal-termfilechooser/config`:
+
+```ini
+[filechooser]
+cmd=yazi-wrapper.sh
+```
+
+Make it the file chooser portal in `~/.config/xdg-desktop-portal/portals.conf`:
+
+```ini
+[preferred]
+org.freedesktop.impl.portal.FileChooser=termfilechooser
+```
+
+A desktop-specific file (`<desktop>-portals.conf`, e.g. `sway-portals.conf`) takes priority over `portals.conf`. If your desktop ships one, put the same lines in `~/.config/xdg-desktop-portal/<desktop>-portals.conf` instead. Then restart the portal:
+
+```sh
+systemctl --user restart xdg-desktop-portal
+```
+
+Some applications have to be told to use the portal, see the [termfilechooser README](https://github.com/hunkyburrito/xdg-desktop-portal-termfilechooser).
 
 ## Usage
 
